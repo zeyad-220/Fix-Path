@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FixPath | Interactive Troubleshooting Guide</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#08090c"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="description" content="Answer a few questions and get the exact fix for internet, printer, Windows, hardware, accounts, email, storage and phone problems.">
 <style>
 :root{
@@ -575,7 +576,7 @@ F('m365','o21','Assign a licence','Licences connect the user to Exchange, Teams 
 F('m365','o22','Fix an app that says "unlicensed"','The signed-in account has no licence, or the cache is old.',['Open an Office app and go to <code>File > Account</code>. Check which account is signed in.','Sign out of all Office accounts and sign in with the licensed work account.','Remove old credentials in <code>Credential Manager</code> (any entry named <code>MicrosoftOffice16</code>).','Check the user is assigned a licence that includes desktop apps (Business Standard or E3, not Basic).','Run <code>Settings > Apps > Microsoft 365 > Modify > Online repair</code> if it persists.'],'esc',{tags:'office unlicensed activate product deactivated'});
 F('m365','o23','Install Microsoft 365 apps','The licence allows the apps, but they must be installed.',['Ask the user to sign in at <code>office.com</code> and use <code>Install apps</code>, or deploy through Intune or Configuration Manager.','Check the user has not reached the limit of 5 installs. Deactivate old devices at <code>account.microsoft.com/services</code>.','Check the PC meets the requirements and has disk space.','For a managed company, use the Company Portal rather than manual installs.'],'esc',{tags:'install office microsoft 365 apps'});
 Q('m365','o30','What is wrong with Teams?','Choose the closest match.',M([['Cannot sign in or stuck loading','o31'],['Messages, chats or calls are failing','o32'],['Camera or mic not working','m40'],['A user cannot join or see a team','o33']]));
-F('m365','o31','Clear the Teams cache','Corrupt cache is the most common cause of Teams login loops.',['Fully close Teams, including the tray icon.','Delete the cache folder: new Teams <code>%LOCALAPPDATA%\\Packages\\MSTeams_8wekyb3d8bbwe\\LocalCache</code>, classic Teams <code>%AppData%\\Microsoft\\Teams</code>.','Restart Teams and sign in again.','If it persists, sign in on <code>teams.microsoft.com</code> in a browser to confirm the account works.','Reinstall Teams, and update Windows.'],'esc',{cmds:[{l:ADMIN,c:'taskkill /f /im ms-teams.exe\nrmdir /s /q "%LOCALAPPDATA%\\Packages\\MSTeams_8wekyb3d8bbwe\\LocalCache"'}],tags:'teams cache sign in loop clear'});
+F('m365','o31','Clear the Teams cache','Corrupt cache is the most common cause of Teams login loops.',['Fully close Teams, including the tray icon.','Delete the cache folder: new Teams <code>%LOCALAPPDATA%\\Packages\\MSTeams_8wekyb3d8bbwe\\LocalCache</code>.','Restart Teams and sign in again.','If it persists, sign in on <code>teams.microsoft.com</code> in a browser to confirm the account works.','Reinstall Teams, and update Windows.'],'esc',{cmds:[{l:ADMIN,c:'taskkill /f /im ms-teams.exe\nrmdir /s /q "%LOCALAPPDATA%\\Packages\\MSTeams_8wekyb3d8bbwe\\LocalCache"'}],tags:'teams cache sign in loop clear'});
 F('m365','o32','Fix Teams chat and call failures','Service health, network or the client can be the cause.',['Check <code>admin.microsoft.com > Health > Service health</code> for incidents.','Check the network: test the Teams network assessment and make sure UDP 3478 to 3481 is allowed.','Try the web version. If it works there, clear the desktop cache.','Update Teams and Windows. Restart the PC.','If only one user is affected, check their licence and policies.'],'esc',{tags:'teams chat call not sending failed network'});
 F('m365','o33','Fix Teams team access','Membership and permissions control what a user can see.',['Check the user is a member or owner of the team in <code>Teams admin center > Teams > Manage teams</code>.','Check the user is not a guest with limited access.','Check the channel is not private. Private channels need separate membership.','Have the owner add the user, with approval recorded.','Wait a few minutes and restart Teams.'],'esc',{tags:'teams access team member channel private guest'});
 Q('m365','o40','Which one?','Choose the closest match.',M([['OneDrive does not sync','o41'],['SharePoint access denied or file locked','o42'],['A deleted file must be recovered','s12']]));
@@ -781,7 +782,7 @@ MN('prn','xpm','Which printer problem do you have?','Pick the closest descriptio
 
 /* ===== WINDOWS DEEP DIVE ===== */
 Z('win','xw1','Slow boot and startup','Too many startup programs and a slow drive.','Open Task Manager > <b>Startup apps</b> and disable programs you do not need.|Check the disk type: an HDD is slow, an SSD is fast.|Turn on Fast Startup and run Windows Update.|Run <code>sfc /scannow</code>.|Free at least 15 percent of the disk.',`sfc /scannow`,'slow boot startup programs slow start');
-Z('win','xw2','100% disk usage','Something is constantly reading or writing.','Open Task Manager and sort by Disk to find the process.|Pause OneDrive sync, search indexing and antivirus scans as a test.|Check the drive health with <code>wmic diskdrive get status</code>.|Update the storage driver and Windows.|Replace an old HDD with an SSD.',`wmic diskdrive get status`,'100 disk usage high disk task manager hdd');
+Z('win','xw2','100% disk usage','Something is constantly reading or writing.','Open Task Manager and sort by Disk to find the process.|Pause OneDrive sync, search indexing and antivirus scans as a test.|Check the drive health with <code>powershell -c "Get-PhysicalDisk"</code>.|Update the storage driver and Windows.|Replace an old HDD with an SSD.',`powershell -c "Get-PhysicalDisk"`,'100 disk usage high disk task manager hdd');
 Z('win','xw3','High CPU or fan noise from System, Antimalware or svchost','A background task is busy.','Check Task Manager details to see which service host is busy.|Let Windows Update finish. Restart afterwards.|Run a malware scan.|Update drivers, especially graphics and chipset.|Use Resource Monitor to see the exact service.',null,'high cpu svchost antimalware service executable system fan');
 Z('win','xw4','Memory leak or low memory warnings','A program grows until memory runs out.','Sort Task Manager by Memory and restart the leaking program.|Check browser tabs and extensions.|Restart the computer weekly.|Add more RAM if usage is above 85 percent in normal work.|Update the app, and check Event Viewer for errors.',null,'memory leak ram high low memory warning');
 Z('win','xw5','Stuck on the logo or a spinning circle','Windows cannot finish starting.','Wait 15 minutes if updates were installing.|Remove USB devices and external drives.|Force power off three times to open recovery, then use Startup Repair.|Try Safe Mode and uninstall the latest update or driver.|Use System Restore or Reset this PC.',null,'stuck logo spinning circle boot loop windows','w3c');
@@ -844,7 +845,7 @@ Z('store','xs2','Recycle Bin and deleted files','Deleted files may still be ther
 Z('store','xs3','OneDrive Files On-Demand and online-only files','Cloud files appear but are not on the disk.','Look for the cloud icon next to the file name.|Right-click > <b>Always keep on this device</b> for offline use.|Right-click > <b>Free up space</b> to remove local copies.|Check the OneDrive status in the tray.|Make sure the sync is not paused.',null,'onedrive files on demand online only cloud icon');
 Z('store','xs4','"This device is currently in use" when you eject','A program holds the drive.','Close File Explorer windows and programs that opened the drive.|Close the cloud sync or backup app.|Use <b>Safely Remove Hardware</b> again.|Restart the computer and then eject.|Check Resource Monitor > Disk > Associated Handles.',null,'cannot eject usb in use safely remove');
 Z('store','xs5','The drive shows as RAW or "needs to be formatted"','The file system is damaged.','Do not format yet. Connect the drive and try another port.|Run <code>chkdsk X: /f</code> (change X to the drive letter).|Use recovery software to copy the files first.|Then format the drive.|Check its health: a failing drive should be replaced.',`chkdsk X: /f`,'raw drive needs to be formatted file system corrupted');
-Z('store','xs6','Run CHKDSK and check the drive health','Find and fix file system errors.','Back up important files first.|Run the command for the correct drive.|Restart if it asks to schedule a check.|Check the SMART status with the PowerShell command.|If errors repeat, replace the drive.',`chkdsk C: /f /r\nwmic diskdrive get status`,'chkdsk disk errors bad sectors smart health');
+Z('store','xs6','Run CHKDSK and check the drive health','Find and fix file system errors.','Back up important files first.|Run the command for the correct drive.|Restart if it asks to schedule a check.|Check the SMART status with the PowerShell command.|If errors repeat, replace the drive.',`chkdsk C: /f /r\npowershell -c "Get-PhysicalDisk"`,'chkdsk disk errors bad sectors smart health');
 Z('store','xs7','Extend or create a partition','Use Disk Management.','Open <code>diskmgmt.msc</code>.|Right-click the unallocated space to create a new volume.|To extend a volume the free space must be right next to it.|Back up before changing partitions.|Use the maker tool if the space is in a different place.',null,'partition extend shrink disk management unallocated');
 Z('store','xs8','The drive letter is missing or conflicts','The letter is used or lost.','Open Disk Management.|Right-click the volume > <b>Change Drive Letter and Paths</b>.|Pick a free letter.|Remove old network drive mappings that use the same letter.|Restart.',null,'drive letter missing conflict assign');
 Z('store','xs9','Forgot the password for a BitLocker drive','Only a recovery key helps.','Look for the key in your Microsoft account, Entra ID, a printout or a saved file.|Use the recovery key option on the unlock prompt.|At work, ask IT.|Without the key the data cannot be recovered.|Next time save the key in two places.',null,'bitlocker to go forgot password recovery key usb drive');
@@ -1318,7 +1319,7 @@ A('o21',`عيّن licence`,`الـ licences تربط المستخدم بـ Excha
 A('o22',`أصلح تطبيقاً يقول "unlicensed"`,`الحساب المسجَّل الدخول لا يملك licence، أو الـ cache قديم.`,`افتح تطبيق Office واذهب إلى <code>File > Account</code>. انظر أي حساب مسجَّل.|سجّل الخروج من كل حسابات Office وادخل بحساب العمل الذي لديه licence.|أزل بيانات الاعتماد القديمة في <code>Credential Manager</code> (أي عنصر باسم <code>MicrosoftOffice16</code>).|تأكد أن المستخدم لديه licence تتضمن تطبيقات desktop (Business Standard أو E3، وليس Basic).|شغّل <code>Settings > Apps > Microsoft 365 > Modify > Online repair</code> إذا استمرت المشكلة.`);
 A('o23',`ثبّت تطبيقات Microsoft 365`,`الـ licence تسمح بالتطبيقات لكن يجب تثبيتها.`,`اطلب من المستخدم الدخول على <code>office.com</code> واستخدام <code>Install apps</code>، أو انشرها عبر Intune أو Configuration Manager.|تأكد أن المستخدم لم يصل لحد 5 تثبيتات. ألغِ تفعيل الأجهزة القديمة في <code>account.microsoft.com/services</code>.|تأكد أن الجهاز يستوفي المتطلبات وفيه مساحة.|في الشركة المُدارة استخدم Company Portal بدل التثبيت اليدوي.`);
 A('o30',`ما مشكلة Teams؟`,`اختر أقرب تطابق.`,`لا يسجّل الدخول أو عالق في التحميل|الرسائل أو الشات أو المكالمات تفشل|الكاميرا أو الميكروفون لا يعمل|مستخدم لا يستطيع الانضمام لـ team أو رؤيته`);
-A('o31',`امسح Teams cache`,`الـ cache التالف هو أشهر سبب لحلقات الدخول في Teams.`,`أغلق Teams تماماً، بما في ذلك أيقونة الـ tray.|احذف مجلد الـ cache: Teams الجديد <code>%LOCALAPPDATA%\\Packages\\MSTeams_8wekyb3d8bbwe\\LocalCache</code>، وTeams classic <code>%AppData%\\Microsoft\\Teams</code>.|أعد تشغيل Teams وسجّل الدخول من جديد.|إذا استمرت المشكلة فادخل على <code>teams.microsoft.com</code> من المتصفح لتتأكد أن الحساب يعمل.|أعد تثبيت Teams وحدّث Windows.`);
+A('o31',`امسح Teams cache`,`الـ cache التالف هو أشهر سبب لحلقات الدخول في Teams.`,`أغلق Teams تماماً، بما في ذلك أيقونة الـ tray.|احذف مجلد الـ cache: Teams الجديد <code>%LOCALAPPDATA%\\Packages\\MSTeams_8wekyb3d8bbwe\\LocalCache</code>.|أعد تشغيل Teams وسجّل الدخول من جديد.|إذا استمرت المشكلة فادخل على <code>teams.microsoft.com</code> من المتصفح لتتأكد أن الحساب يعمل.|أعد تثبيت Teams وحدّث Windows.`);
 A('o32',`أصلح فشل شات ومكالمات Teams`,`حالة الخدمة أو الشبكة أو العميل قد تكون السبب.`,`افحص <code>admin.microsoft.com > Health > Service health</code> بحثاً عن حوادث.|افحص الشبكة: شغّل Teams network assessment وتأكد أن UDP 3478 إلى 3481 مسموح.|جرّب النسخة web. إذا عملت هناك فامسح cache النسخة desktop.|حدّث Teams وWindows. أعد تشغيل الجهاز.|إذا تأثر مستخدم واحد فقط فافحص licence والـ policies الخاصة به.`);
 A('o33',`أصلح وصول team`,`العضوية والصلاحيات تتحكم بما يراه المستخدم.`,`تأكد أن المستخدم عضو أو owner في الـ team في <code>Teams admin center > Teams > Manage teams</code>.|تأكد أن المستخدم ليس guest بوصول محدود.|تأكد أن القناة ليست private. القنوات الخاصة تحتاج عضوية منفصلة.|اجعل الـ owner يضيف المستخدم مع تسجيل الموافقة.|انتظر بضع دقائق وأعد تشغيل Teams.`);
 A('o40',`أيهما؟`,`اختر أقرب تطابق.`,`OneDrive لا يزامن|SharePoint access denied أو ملف مقفل|يجب استرجاع ملف محذوف`);
@@ -1489,7 +1490,7 @@ A('xp15',`الطابعة تطلب بيانات اعتماد أو access denied`,
 A('xp16',`أساسيات أمان الطابعة`,`الطابعات أجهزة شبكة، فأمّنها.`,`غيّر كلمة مرور admin.|أطفئ الخدمات غير المستخدمة (Telnet وFTP وWSD) من صفحة ويب الطابعة.|حدّث الـ firmware.|ضع الطابعة في VLAN منفصل إن أمكن.|عطّل الطباعة عن بُعد من الإنترنت.`);
 A('xpm',`أي مشكلة طابعة لديك؟`,`اختر أقرب وصف.`,`تطبع صفحات فارغة|تطبع رموزاً غريبة|حجم ورق خاطئ أو طلب ورق|تطبع صفحة ثم تتوقف|Print Spooler يتوقف باستمرار|خطأ 0x0000011b / 0x00000709 / 0x00000bcb|Duplex لا يعمل|الطباعة من الهاتف|المسح إلى إيميل أو مجلد يفشل|offline بعد النوم أو كل صباح|تقول نفد الحبر بخرطوشة جديدة|فشل الإعداد اللاسلكي|ألوان خاطئة أو خطوط أو banding|بطيئة في بدء الطباعة|تطلب بيانات اعتماد أو access denied|أساسيات أمان الطابعة`);
 A('xw1',`إقلاع وبدء تشغيل بطيء`,`برامج بدء تشغيل كثيرة وقرص بطيء.`,`افتح Task Manager > <b>Startup apps</b> وعطّل البرامج التي لا تحتاجها.|افحص نوع القرص: HDD بطيء وSSD سريع.|فعّل Fast Startup وشغّل Windows Update.|شغّل <code>sfc /scannow</code>.|حرّر 15 بالمئة على الأقل من القرص.`);
-A('xw2',`استخدام القرص 100%`,`شيء ما يقرأ أو يكتب باستمرار.`,`افتح Task Manager ورتّب حسب Disk لتجد العملية.|أوقف مزامنة OneDrive وفهرسة البحث وفحوص antivirus كاختبار.|افحص صحة القرص بـ <code>wmic diskdrive get status</code>.|حدّث تعريف التخزين وWindows.|استبدل HDD قديماً بـ SSD.`);
+A('xw2',`استخدام القرص 100%`,`شيء ما يقرأ أو يكتب باستمرار.`,`افتح Task Manager ورتّب حسب Disk لتجد العملية.|أوقف مزامنة OneDrive وفهرسة البحث وفحوص antivirus كاختبار.|افحص صحة القرص بـ <code>powershell -c "Get-PhysicalDisk"</code>.|حدّث تعريف التخزين وWindows.|استبدل HDD قديماً بـ SSD.`);
 A('xw3',`CPU عالٍ أو ضجيج مروحة من System أو Antimalware أو svchost`,`مهمة في الخلفية مشغولة.`,`افحص تفاصيل Task Manager لترى أي service host مشغول.|دع Windows Update ينتهي. أعد التشغيل بعده.|شغّل فحص برمجيات خبيثة.|حدّث الـ drivers، خاصة الشاشة والـ chipset.|استخدم Resource Monitor لترى الخدمة بالضبط.`);
 A('xw4',`تسرب ذاكرة أو تحذيرات ذاكرة منخفضة`,`برنامج يكبر حتى تنفد الذاكرة.`,`رتّب Task Manager حسب Memory وأعد تشغيل البرنامج المتسرّب.|افحص تبويبات المتصفح والإضافات.|أعد تشغيل الكمبيوتر أسبوعياً.|أضف RAM إذا كان الاستخدام فوق 85 بالمئة في العمل العادي.|حدّث التطبيق وافحص Event Viewer بحثاً عن أخطاء.`);
 A('xw5',`عالق على الشعار أو دائرة تدور`,`Windows لا يستطيع إنهاء التشغيل.`,`انتظر 15 دقيقة إذا كانت التحديثات تُثبَّت.|أزل أجهزة USB والدرايفات الخارجية.|أجبر الإطفاء ثلاث مرات لفتح recovery ثم استخدم Startup Repair.|جرّب Safe Mode وأزل آخر تحديث أو driver.|استخدم System Restore أو Reset this PC.`);
@@ -1862,6 +1863,149 @@ $('#theme').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'l
 $('#home').onclick=()=>home();
 lang=store.get('lang')==='ar'?'ar':'en';
 $('#lang').onclick=()=>setLang(lang==='ar'?'en':'ar');
+/* ---- mac ---- */
+I.mac=P('<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>');
+CATS.mac={name:'Mac (macOS)',icon:'mac',desc:'Frozen apps, slow Mac, startup, Wi-Fi, battery, printing and permissions.',start:'mac0'};
+ARC.mac={name:'ماك (macOS)',desc:'تطبيقات متجمدة، بطء، مشاكل التشغيل، Wi-Fi، البطارية، الطباعة والصلاحيات.'};
+(()=>{const L_=[
+['A Mac app is frozen','تطبيق متجمد على الماك','Force quit it without restarting.','اقفله إجبارياً من غير ريستارت.',
+'Press <code>Option + Command + Esc</code>.|Select the app and click Force Quit.|Reopen it and install any update.|If it keeps freezing, restart the Mac.',
+'اضغط <code>Option + Command + Esc</code>.|اختار التطبيق واضغط Force Quit.|افتحه تاني وثبّت أي تحديث.|لو بيتكرر اعمل Restart للماك.','freeze force quit هنج معلق'],
+['The Mac is slow','الماك بطيء','Find what is using the memory or processor.','اعرف إيه اللي بيستهلك الرام أو المعالج.',
+'Open Activity Monitor and check the CPU and Memory tabs.|Quit apps you do not need.|Turn off extras in <code>System Settings > General > Login Items</code>.|Keep free disk space and restart.',
+'افتح Activity Monitor وراجع تبويب CPU و Memory.|اقفل التطبيقات اللي مش محتاجها.|وقّف الزيادة من <code>System Settings > General > Login Items</code>.|سيب مساحة فاضية واعمل Restart.','slow performance بطء'],
+['The disk is full','مساحة الماك مليانة','See what takes the space before deleting.','شوف إيه اللي واخد المساحة قبل ما تمسح.',
+'Open <code>System Settings > General > Storage</code>.|Review large files and unused apps.|Check Downloads and empty the Trash.|Move old files to an external disk or cloud.',
+'افتح <code>System Settings > General > Storage</code>.|راجع الملفات الكبيرة والتطبيقات المهملة.|راجع Downloads وفضّي Trash.|انقل القديم لهارد خارجي أو Cloud.','storage full مساحة'],
+['The Mac will not turn on','الماك مش بيفتح','Rule out power first.','اتأكد من الكهرباء الأول.',
+'Connect the original charger and wait 15 minutes.|Hold the power button for 10 seconds, release, then press it again.|Disconnect all accessories.|Raise the brightness and try an external screen.',
+'وصّل الشاحن الأصلي واستنى 15 دقيقة.|دوس زر الباور 10 ثواني وسيبه ثم دوس تاني.|افصل كل الملحقات.|علّي الإضاءة وجرّب شاشة خارجية.','power boot شاشة سودا'],
+['Stuck during startup','واقف أثناء التشغيل','Safe mode and First Aid fix many startup faults.','الوضع الآمن و First Aid بيحلوا مشاكل كتير.',
+'Apple silicon: shut down, hold power until options appear, pick the disk, hold Shift and continue in Safe Mode.|Intel: hold <code>Shift</code> while starting.|In Recovery (Intel: <code>Command + R</code>), run Disk Utility > First Aid.|Back up before reinstalling macOS.',
+'Apple silicon: اطفي، دوس الباور لحد ما الخيارات تظهر، اختار الديسك ودوس Shift وكمّل في Safe Mode.|Intel: دوس <code>Shift</code> وانت بتشغّل.|من Recovery (في Intel: <code>Command + R</code>) شغّل Disk Utility > First Aid.|خد Backup قبل ما تعيد تسطيب macOS.','safe mode recovery'],
+['Wi-Fi problems on Mac','مشاكل Wi-Fi على الماك','Rejoin the network cleanly.','ادخل على الشبكة من جديد.',
+'Turn Wi-Fi off and on.|In <code>System Settings > Wi-Fi</code>, open Details and forget the network.|Join again with the correct password.|Turn VPN off to test, and restart the router.',
+'اقفل Wi-Fi وافتحه.|من <code>System Settings > Wi-Fi</code> افتح Details واعمل Forget للشبكة.|ادخل تاني بالباسورد الصح.|جرّب من غير VPN واعمل ريستارت للراوتر.','wifi internet نت'],
+['The battery drains fast','البطارية بتخلص بسرعة','Check its health and the heavy apps.','راجع صحة البطارية والتطبيقات التقيلة.',
+'Open <code>System Settings > Battery</code> and check Battery Health.|Look for heavy apps in Activity Monitor > Energy.|Lower brightness and use Low Power Mode.|If service is recommended, visit an authorised centre.',
+'افتح <code>System Settings > Battery</code> وراجع Battery Health.|شوف التطبيقات التقيلة في Activity Monitor > Energy.|قلل الإضاءة وشغّل Low Power Mode.|لو مكتوب Service روح مركز معتمد.','battery شحن'],
+['The printer does not print from Mac','الطابعة مش بتطبع من الماك','Remove and add the printer again.','امسح الطابعة وضيفها تاني.',
+'Check the printer is on and on the same network.|Open <code>System Settings > Printers & Scanners</code>.|Clear the queue, remove the printer and add it again.|Update macOS and the printer software.',
+'اتأكد إن الطابعة شغالة وعلى نفس الشبكة.|افتح <code>System Settings > Printers & Scanners</code>.|امسح الطابور وشيل الطابعة وضيفها تاني.|حدّث macOS وبرنامج الطابعة.','print طباعة'],
+['Camera or microphone is blocked','الكاميرا أو المايك محجوبين','The app may lack permission.','التطبيق غالباً مالوش صلاحية.',
+'Open <code>System Settings > Privacy & Security</code>.|Allow the app under Camera or Microphone.|Quit and reopen the app.|Check the chosen device inside the app.',
+'افتح <code>System Settings > Privacy & Security</code>.|ادّي التطبيق الإذن من Camera أو Microphone.|اقفل التطبيق وافتحه تاني.|راجع الجهاز المختار جوه التطبيق.','camera mic zoom teams'],
+['macOS update fails','تحديث macOS بيفشل','Space, power and network are the usual causes.','السبب غالباً المساحة أو الشحن أو النت.',
+'Back up with Time Machine.|Free up disk space and connect the charger.|Restart, then try <code>System Settings > General > Software Update</code>.|Try again on another network.',
+'خد Backup بـ Time Machine.|فضّي مساحة ووصّل الشاحن.|اعمل Restart وجرّب <code>System Settings > General > Software Update</code>.|جرّب على شبكة تانية.','update تحديث'],
+['An app is blocked from opening','الماك رافض يفتح تطبيق','macOS blocks apps it cannot verify.','macOS بيمنع التطبيقات اللي مش قادر يتحقق منها.',
+'Only continue if you fully trust the source.|Prefer the App Store or the official website.|Open <code>System Settings > Privacy & Security</code> and choose Open Anyway.|On a work Mac, ask IT first.',
+'ما تكملش إلا لو واثق من المصدر.|الأفضل App Store أو الموقع الرسمي.|من <code>System Settings > Privacy & Security</code> اختار Open Anyway.|لو ماك الشغل اسأل IT الأول.','unidentified developer gatekeeper']];
+L_.forEach((r,i)=>{const id='mac'+(i+1);F('mac',id,r[0],r[2],r[4].split('|'),'esc',{tags:'mac macos ماك '+r[6]});A(id,r[1],r[3],r[5])});
+Q('mac','mac0','What is wrong with the Mac?','Pick the closest description.',M(L_.map((r,i)=>[r[0],'mac'+(i+1)])));
+A('mac0','إيه مشكلة الماك؟','اختار أقرب وصف.',L_.map(r=>r[1]).join('|'));
+})();
+
+/* ---- linux ---- */
+I.linux=P('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/>');
+CATS.linux={name:'Linux',icon:'linux',desc:'Network, disk space, permissions, services and updates.',start:'lx0'};
+ARC.linux={name:'لينكس (Linux)',desc:'الشبكة، المساحة، الصلاحيات، الخدمات والتحديثات.'};
+(()=>{const R=[
+['No network on Linux','مفيش شبكة على لينكس','Check the address, the gateway, then DNS.','افحص العنوان ثم الـ Gateway ثم DNS.','ip a|ip route|ping -c 4 8.8.8.8|ping -c 4 google.com'],
+['The disk is full','المساحة خلصت','Find what takes the space before deleting.','اعرف إيه اللي واخد المساحة قبل ما تمسح.','df -h|sudo du -xh /var --max-depth=1|journalctl --disk-usage'],
+['Permission denied','رسالة Permission denied','Check the owner and the permissions.','راجع المالك والصلاحيات.','ls -l FILE|id|namei -l /full/path'],
+['A service will not start','خدمة مش بتشتغل','Read its status and log first.','اقرا الحالة والـ log الأول.','systemctl status NAME|journalctl -u NAME -n 50|sudo systemctl restart NAME'],
+['The system is slow','الجهاز بطيء','See what uses memory and processor.','شوف إيه اللي بيستهلك الرام والمعالج.','uptime|free -h|top'],
+['Package updates fail (Ubuntu/Debian)','التحديثات بتفشل (Ubuntu/Debian)','Refresh the lists and repair broken packages.','حدّث القوائم وصلّح الحزم المكسورة.','sudo apt update|sudo dpkg --configure -a|sudo apt --fix-broken install']];
+R.forEach((r,i)=>{const id='lx'+(i+1),c=r[4].split('|');const en=c.map(x=>'Run <code>'+x+'</code> and read the output.'),ar=c.map(x=>'شغّل <code>'+x+'</code> واقرا النتيجة.');F('linux',id,r[0],r[2],en,'esc',{tags:'linux ubuntu لينكس '+r[4]});A(id,r[1],r[3],ar.join('|'))});
+Q('linux','lx0','What is wrong on Linux?','Pick the closest description.',M(R.map((r,i)=>[r[0],'lx'+(i+1)])));
+A('lx0','إيه المشكلة على لينكس؟','اختار أقرب وصف.',R.map(r=>r[1]).join('|'));})();
+
+/* ---- ticket simulator ---- */
+/* each step: [question, correct, why, wrong, wrong] as [en,ar] */
+const SIM=[
+{t:['No internet','النت مقطوع'],u:['"I have no internet and I have a meeting in 10 minutes!"','"النت مقطوع عندي وعندي اجتماع بعد 10 دقايق!"'],s:[
+[['What do you do first?','تعمل إيه الأول؟'],['Ask if others nearby are affected','تسأل لو حد تاني حواليه عنده نفس المشكلة'],['This shows the size of the problem.','ده بيحدد حجم المشكلة.'],['Reinstall Windows','تعيد تسطيب ويندوز'],['Replace the network card','تغيّر كارت الشبكة']],
+[['Only this PC. ipconfig shows 169.254.x.x. Meaning?','الجهاز ده بس، و ipconfig مطلع 169.254.x.x. معناه إيه؟'],['It got no address from DHCP','ما أخدش عنوان من DHCP'],['169.254 is a self-assigned address.','169.254 عنوان الجهاز اداه لنفسه.'],['DNS is down','الـ DNS واقع'],['The website is blocked','الموقع محجوب']],
+[['Cable is connected. Next step?','الكابل متوصل. الخطوة الجاية؟'],['Run ipconfig /release then /renew','تشغّل ipconfig /release ثم /renew'],['It requests a new address safely.','بيطلب عنوان جديد بأمان.'],['Format the disk','تفرمت الهارد'],['Turn the firewall off for good','تقفل الفايروول على طول']]]},
+{t:['Locked account','الأكونت مقفول'],u:['A caller: "I am the manager, reset my password now."','متصل: "أنا المدير، غيّر الباسورد حالاً."'],s:[
+[['First action?','أول تصرف؟'],['Verify identity using company policy','تتأكد من هويته حسب سياسة الشركة'],['Urgency and rank are common social engineering tricks.','الاستعجال والمنصب من حيل الهندسة الاجتماعية.'],['Reset it immediately','تغيّره فوراً'],['Send the password to any email he gives','تبعت الباسورد لأي إيميل يقوله']],
+[['Verified. The account locks again after reset. Likely cause?','اتأكدت، والأكونت بيتقفل تاني بعد التغيير. السبب الأقرب؟'],['A device still has the old password saved','جهاز لسه محفوظ عليه الباسورد القديم'],['Phones and mapped drives keep retrying.','الموبايل والـ mapped drives بيفضلوا يجربوا.'],['The keyboard is broken','الكيبورد بايظ'],['The monitor is old','الشاشة قديمة']],
+[['How do you close the ticket?','تقفل التذكرة إزاي؟'],['Confirm sign-in works and record the cause','تتأكد إنه دخل وتسجل السبب'],['Good notes speed up the next case.','التوثيق بيسرّع الحالة الجاية.'],['Close it without notes','تقفلها من غير ملاحظات'],['Ask him to send you the new password','تطلب منه يبعتلك الباسورد الجديد']]]},
+{t:['Printer stuck','الطابعة واقفة'],u:['"Nothing prints, and I sent the file five times."','"مفيش حاجة بتطبع، وبعت الملف خمس مرات."'],s:[
+[['Check first?','تراجع إيه الأول؟'],['Printer power, errors, paper and the queue','الكهرباء ورسائل الخطأ والورق وطابور الطباعة'],['Start with the simple, visible causes.','ابدأ بالأسباب البسيطة الظاهرة.'],['Buy a new printer','تشتري طابعة جديدة'],['Send the file a sixth time','تبعت الملف مرة سادسة']],
+[['A job is stuck and will not delete. Next?','فيه job معلق ومش بيتمسح. تعمل إيه؟'],['Restart the Print Spooler and clear the queue','ريستارت للـ Print Spooler ومسح الطابور'],['The spooler manages the queue.','الـ spooler هو اللي بيدير الطابور.'],['Delete the user profile','تمسح بروفايل المستخدم'],['Disable Windows Update','تقفل تحديثات ويندوز']],
+[['Now it prints. Before closing?','طبعت. قبل ما تقفل؟'],['Ask the user to confirm the result','تخلي المستخدم يأكد إن كله تمام'],['The user decides if it is solved.','المستخدم هو اللي يأكد إنها اتحلت.'],['Leave without telling anyone','تمشي من غير ما تقول'],['Close as "no issue found"','تقفلها "مفيش مشكلة"']]]},
+{t:['Suspicious email','إيميل مشبوه'],u:['"I clicked a link and typed my password."','"دوست على لينك وكتبت الباسورد بتاعي."'],s:[
+[['Most urgent action?','أهم تصرف عاجل؟'],['Reset the password and sign out all sessions','تغيّر الباسورد وتقفل كل الـ sessions'],['Stop access with the stolen login first.','اقطع استخدام البيانات المسروقة الأول.'],['Wait until tomorrow','تستنى لبكرة'],['Just delete the email','تمسح الإيميل وخلاص']],
+[['Then?','وبعدين؟'],['Escalate to security and check MFA and mail rules','تبلغ الأمن وتراجع MFA وقواعد الإيميل'],['Attackers often add forwarding rules or their own MFA.','المهاجم ممكن يضيف forwarding أو MFA بتاعه.'],['Keep it secret','تخبي الموضوع'],['Reply to the sender','ترد على المرسل']],
+[['How do you talk to the user?','تكلم المستخدم إزاي؟'],['Thank them for reporting quickly','تشكره إنه بلّغ بسرعة'],['Blame makes people hide the next incident.','اللوم بيخلي الناس تخبي المرة الجاية.'],['Blame them','تلومه'],['Say nothing happened','تقوله مفيش حاجة']]]}];
+/* ---- more story tickets ---- [en,ar]; step = [question, correct, why, wrong, wrong] */
+const S3=(t,u,...s)=>SIM.push({t,u,s});
+const Qs=['First check?','تراجع إيه الأول؟'],Qn=['Next?','وبعدين؟'];
+S3(['VPN fails','الـ VPN مش بيتصل'],['"I am at home and the VPN will not connect."','"أنا في البيت والـ VPN مش راضي يتصل."'],
+[Qs,['Does the internet work without the VPN?','هل النت شغال من غير VPN؟'],['It separates an internet fault from a VPN fault.','ده بيفصل مشكلة النت عن مشكلة الـ VPN.'],['Reinstall Office','تعيد تسطيب Office'],['Replace the laptop','تغيّر اللابتوب']],
+[['Internet works. The error says authentication failed.','النت شغال والرسالة authentication failed.'],['Check the account, password expiry and MFA','تراجع الأكونت وصلاحية الباسورد و MFA'],['The message points to sign-in.','الرسالة بتشاور على تسجيل الدخول.'],['Change the Wi-Fi channel','تغيّر قناة الـ Wi-Fi'],['Clear the print queue','تمسح طابور الطباعة']]);
+S3(['Outlook password loop','Outlook بيطلب الباسورد'],['"Outlook asks for my password again and again."','"Outlook كل شوية يطلب الباسورد."'],
+[Qs,['Does webmail accept the password?','هل الباسورد شغال على الـ webmail؟'],['It separates the account from the app.','ده بيفصل الأكونت عن البرنامج.'],['Delete the mailbox','تمسح الميل بوكس'],['Format the PC','تفرمت الجهاز']],
+[['Webmail works.','الـ webmail شغال.'],['Remove the saved Office entries in Credential Manager','تمسح بيانات Office المحفوظة من Credential Manager'],['A stale credential is likely.','غالباً فيه بيانات قديمة محفوظة.'],['Buy a new licence','تشتري رخصة جديدة'],['Change the DNS server','تغيّر الـ DNS']]);
+S3(['Shared folder denied','الفولدر المشترك مرفوض'],['"I get Access Denied on the finance folder."','"بيطلعلي Access Denied على فولدر الحسابات."'],
+[Qs,['Should this user have access? Get the owner’s approval','هل المفروض يدخل؟ وخد موافقة صاحب الفولدر'],['Access is a business decision.','الصلاحية قرار صاحب البيانات.'],['Give Full Control to Everyone','تدي Full Control لـ Everyone'],['Share your own password','تديله الباسورد بتاعك']],
+[['Approved. How do you grant it?','الموافقة جت. تديها إزاي؟'],['Add the user to the right security group','تضيفه في الـ security group المناسب'],['Group access is easy to audit.','الجروبات أسهل في المراجعة.'],['Make him domain admin','تخليه domain admin'],['Copy the folder to USB','تنسخ الفولدر على فلاشة']],
+[['Still denied. Why?','لسه مرفوض. ليه؟'],['He must sign out and in to refresh group membership','محتاج يعمل sign out ويدخل تاني'],['The token is built at sign-in.','الـ token بيتعمل وقت الدخول.'],['The monitor is off','الشاشة مقفولة'],['The printer is offline','الطابعة offline']]);
+S3(['No sound in meeting','مفيش صوت في الميتنج'],['"They hear me, but I hear nothing."','"هما سامعيني بس أنا مش سامع حاجة."'],
+[Qs,['The selected speaker and the volume','السماعة المختارة ومستوى الصوت'],['Wrong output device is very common.','اختيار جهاز غلط منتشر جداً.'],['Reinstall Windows','تعيد تسطيب ويندوز'],['Reset the router','تعمل reset للراوتر']]);
+S3(['Possible ransomware','احتمال ransomware'],['"My files have strange names and there is a ransom note."','"ملفاتي أساميها غريبة وفيه رسالة بتطلب فلوس."'],
+[['First action?','أول تصرف؟'],['Disconnect the device from the network','تفصل الجهاز عن الشبكة'],['Containment stops the spread.','العزل بيوقف الانتشار.'],['Pay the ransom','تدفع الفدية'],['Keep working','يكمل شغل عادي']],
+[Qn,['Escalate to the security team now','تصعّد لفريق الأمن حالاً'],['This is a major incident.','دي حادثة كبيرة.'],['Delete the files quietly','تمسح الملفات من سكات'],['Plug in the backup drive','توصّل هارد الـ backup']]);
+
+/* ---- a ticket from every solution ---- */
+const pool=c=>Object.keys(N).filter(id=>N[id].fix&&!N[id].tpl&&(!c||N[id].c===c));
+const both=f=>{const o=lang;lang='en';const a=f();lang='ar';const b=f();lang=o;return[a,b]};
+const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+function question(id,q,why,get){const right=String(both(()=>get(id))[0]),seen=[right],wrong=[];
+ for(const j of mix(pool(N[id].c))){const v=String(both(()=>get(j))[0]);if(!seen.includes(v)){seen.push(v);wrong.push(both(()=>get(j)))}if(wrong.length===2)break}
+ return[q,both(()=>get(id)),why,...wrong]}
+function auto(cat){const done=store.get('simdone')||[],all=pool(cat),left=all.filter(i=>!done.includes(i)),id=mix(left.length?left:all)[0];
+ const title=both(()=>strip(L(id).fix.title));
+ SIM.x={id,from:cat,t:title,u:['Ticket: '+title[0],'تذكرة: '+title[1]],s:[
+  question(id,['Which explanation fits this ticket?','أنهي تفسير يناسب التذكرة دي؟'],['Correct.','صح.'],i=>L(i).fix.sum),
+  question(id,['What is your first step?','أول خطوة هتعملها إيه؟'],['That is where this solution starts.','من هنا بيبدأ الحل.'],i=>L(i).fix.steps[0])]};
+ screen='sim';sm={c:'x',n:0,score:0};simStep(true);scrollTo(0,0)}
+function card(id,n,icon,title,desc){return '<button class="cat" id="'+id+'"><span class="num">'+String(n).padStart(2,'0')+'</span><div class="ic">'+icon+'</div><h3>'+title+'</h3><p>'+desc+'</p><div class="go">'+t('start')+' '+I.arrow+'</div></button>'}
+function catList(){const done=store.get('simdone')||[];
+ return '<h2 class="q">'+w('Practice every problem','اتدرب على كل المشاكل')+'</h2>'+sb('rnd',w('Random ticket from everything','تذكرة عشوائية من كله'),'primary')+'<div class="grid">'+Object.keys(CATS).filter(k=>pool(k).length>2).map((k,i)=>card('k_'+k,i+1,I[CATS[k].icon],lang==='ar'?bx(CN(k)):CN(k),w('Solved ','حليت ')+pool(k).filter(x=>done.includes(x)).length+'/'+pool(k).length)).join('')+'</div>'}
+function wireCats(){$('#rnd').onclick=()=>auto(null);Object.keys(CATS).forEach(k=>{const b=$('#k_'+k);if(b)b.onclick=()=>auto(k)})}
+function autoEnd(c){if(c!==SIM.x)return;if(sm.score===c.s.length){const d=store.get('simdone')||[];if(!d.includes(c.id))store.set('simdone',[...d,c.id])}
+ $('#lv').insertAdjacentHTML('beforebegin',sb('nt',w('Next ticket','تذكرة تانية'),'primary')+sb('full',w('Show the full solution','اعرض الحل كامل')));
+ $('#nt').onclick=()=>auto(c.from);$('#full').onclick=()=>{cat=N[c.id].c;path=[];go(c.id)}}
+let sm={};
+const tx=p=>bx(p[lang==='ar'?1:0]),w=(e,a)=>lang==='ar'?a:e;
+const box=h=>{$('#app').innerHTML='<section class="stage"><div class="qcard view">'+h+'</div></section>'};
+const sb=(id,label,cls='')=>'<button class="btn '+cls+'" id="'+id+'" style="margin:6px 0;width:100%;text-align:start">'+label+'</button>';
+function simList(){screen='sim';sm={};cur=cat=null;const best=store.get('sim')||{};
+ box('<h2 class="q">'+w('Ticket simulator','محاكي التذاكر')+'</h2><p>'+w('Handle the ticket. A point counts only on the first try.','تعامل مع التذكرة. النقطة بتتحسب من أول محاولة بس.')+'</p>'+SIM.map((c,i)=>sb('s'+i,tx(c.t)+(best[i]!=null?' ('+best[i]+'/'+c.s.length+')':''))).join('')+catList());
+ wireCats();
+ SIM.forEach((c,i)=>$('#s'+i).onclick=()=>{sm={c:i,n:0,score:0};simStep(true)});scrollTo(0,0)}
+function simStep(fresh){const c=SIM[sm.c],s=c.s[sm.n];
+ if(fresh){sm.order=[1,3,4].sort(()=>Math.random()-.5);sm.tried=[];sm.ok=false}
+ box('<p>'+tx(c.u)+'</p><h2 class="q">'+tx(s[0])+'</h2>'+sm.order.map(k=>sb('o'+k,(sm.tried.includes(k)?'✗ ':sm.ok&&k===1?'✓ ':'')+tx(s[k]))).join('')+'<p aria-live="polite">'+(sm.ok?tx(s[2]):sm.tried.length?w('Not quite. Try again.','مش بالظبط. جرّب تاني.'):'')+'</p>'+(sm.ok?sb('nx',w('Next','التالي'),'primary'):'')+sb('lv',w('All tickets','كل التذاكر'),'ghost'));
+ sm.order.forEach(k=>$('#o'+k).onclick=()=>{if(sm.ok||sm.tried.includes(k))return;if(k===1){sm.ok=true;if(!sm.tried.length)sm.score++}else sm.tried.push(k);simStep()});
+ $('#lv').onclick=simList;
+ if(sm.ok)$('#nx').onclick=()=>{if(++sm.n<c.s.length)return simStep(true);const best=store.get('sim')||{};best[sm.c]=Math.max(best[sm.c]||0,sm.score);store.set('sim',best);
+  box('<h2 class="q">'+w('Ticket closed','اتقفلت التذكرة')+': '+sm.score+'/'+c.s.length+'</h2>'+sb('lv',w('All tickets','كل التذاكر'),'primary'));$('#lv').onclick=simList;autoEnd(c)}}
+
+/* ---- entry button and direct links ---- */
+const link=h=>{try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}};
+const home0=home,go0=go,lang0=setLang,list0=simList;
+home=function(){link('');home0();const m=$('.marq');if(m){m.insertAdjacentHTML('afterend',sb('simgo',w('Practice: ticket simulator','تدريب: محاكي التذاكر'),'primary'));$('#simgo').onclick=simList}
+ const gs=document.querySelectorAll('#app .grid'),pg=gs[gs.length-1];if(pg){pg.insertAdjacentHTML('beforeend',card('simcard',document.querySelectorAll('#app .cat').length+1,I.hd,w('Ticket simulator','محاكي التذاكر'),w('Practice real support tickets and test your diagnosis.','اتدرب على تذاكر دعم واختبر تشخيصك.')));$('#simcard').onclick=simList}};
+go=function(id,dir){go0(id,dir);link(N[id]?id:'')};
+simList=function(){list0();link('sim')};
+setLang=function(l){const was=screen,keep=sm;if(was==='sim')screen='home';lang0(l);if(was==='sim'){screen='sim';if(keep.c==null)simList();else if(keep.n<SIM[keep.c].s.length){sm=keep;simStep()}else simList()}};
+function route(){const h=location.hash.slice(1);if(h==='sim')return simList();if(Object.hasOwn(N,h)){cat=N[h].c;path=[];go(h)}else home()}
+addEventListener('hashchange',route);
+
 applyStatic();
 document.addEventListener('pointermove',e=>{document.body.style.setProperty('--mx',e.clientX+'px');document.body.style.setProperty('--my',e.clientY+'px')});
 
@@ -2058,7 +2202,8 @@ document.addEventListener('keydown',e=>{
   if(i>-1)pick(i);
 });
 document.getElementById('yr').textContent=new Date().getFullYear();
-home();
+route();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
